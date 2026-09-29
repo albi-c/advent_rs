@@ -87,6 +87,13 @@ fn spread_or_4b(x: u64) -> u64 {
 }
 
 #[inline(always)]
+fn compress_or_msb_4b(x: u64) -> u64 {
+    let x = x | (x << 2);
+    let x = x | (x << 1);
+    x & mask_4b::<8>()
+}
+
+#[inline(always)]
 fn increment_integer(mut n: usize, mut s: u64) -> (usize, u64) {
     unsafe {
         assert_unchecked(s >= 10);
@@ -103,7 +110,7 @@ fn increment_integer(mut n: usize, mut s: u64) -> (usize, u64) {
     }
     s &= !(unsafe { 1u64.unchecked_shl(add_shift).unchecked_sub(1) });
     s += unsafe { 1u64.unchecked_shl(add_shift) };
-    n = unsafe { 16u32.unchecked_sub(spread_or_4b(s).leading_zeros() >> 2) } as usize;
+    n = unsafe { 16u32.unchecked_sub(compress_or_msb_4b(s).leading_zeros() >> 2) } as usize;
 
     (n, s)
 }
