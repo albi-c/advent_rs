@@ -5,9 +5,9 @@ edition = "2024"
 
 [dependencies]
 advent = { path = "../libadvent_rs" }
-md5 = "0.8.0"
+md5 = "0.8.1"
 hex = "0.4.3"
-memoize = "0.5.1"
-z3 = "0.19.5"
-indexset = { version = "0.12.3", default-features = false }
-itoa = "1.0.17"
+memoize = "0.6.0"
+z3 = "0.25.0"
+indexset = { version = "0.18.0", default-features = false }
+itoa = "1.0.19"
