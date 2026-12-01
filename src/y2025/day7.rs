@@ -1,5 +1,4 @@
 use advent::prelude::*;
-use memoize::memoize;
 
 parse!();
 
@@ -33,7 +32,7 @@ pub fn part1(input: Input) -> impl Display {
     result
 }
 
-#[memoize(Ignore: grid)]
+#[memoize(omit = grid)]
 fn get_timelines(grid: &Grid2<u8>, particle: (usize, usize)) -> usize {
     if particle.1 >= grid.height() {
         return 1;

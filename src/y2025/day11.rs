@@ -1,10 +1,9 @@
 use std::collections::HashMap;
 use advent::prelude::*;
-use memoize::memoize;
 
 parse!(Vec<(String, Vec<String>)>, lines(string(lower+) ':' { " " string(lower+) }+));
 
-#[memoize(Ignore: map)]
+#[memoize(omit = map)]
 fn get_paths(pos: String, map: &HashMap<String, Vec<String>>) -> usize {
     if pos == "out" {
         1
@@ -18,7 +17,7 @@ pub fn part1(input: Input) -> impl Display {
     get_paths("you".to_owned(), &map)
 }
 
-#[memoize(Ignore: map)]
+#[memoize(omit = map)]
 fn get_paths_2(pos: String, map: &HashMap<String, Vec<String>>, dac: bool, fft: bool) -> usize {
     if pos == "out" {
         (dac && fft) as usize

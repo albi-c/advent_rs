@@ -1,5 +1,4 @@
 use advent::prelude::*;
-use memoize::memoize;
 
 parse!();
 
@@ -37,7 +36,7 @@ pub fn part1(input: Input) -> impl Display {
     "".to_string()
 }
 
-#[memoize(Ignore: salt)]
+#[memoize(omit = salt, thread_local)]
 fn longest_path(salt: &str, pos: (usize, usize), path: String) -> usize {
     if pos == (3, 3) {
         path.len()

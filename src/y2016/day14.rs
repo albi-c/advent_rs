@@ -1,9 +1,8 @@
 use advent::prelude::*;
-use memoize::memoize;
 
 parse!();
 
-#[memoize(Ignore: input)]
+#[memoize(omit = input)]
 fn do_hash(i: usize, input: &str) -> [u8; 32] {
     let mut result = [0; 32];
     hex::encode_to_slice(md5::compute(format!("{input}{i}")).0, &mut result).unwrap();
@@ -44,7 +43,7 @@ pub fn part1(input: Input) -> impl Display {
     solve(input, do_hash)
 }
 
-#[memoize(Ignore: input)]
+#[memoize(omit = input, thread_local)]
 fn do_hash_2(i: usize, input: &str) -> [u8; 32] {
     let mut result = [0; 32];
     hex::encode_to_slice(md5::compute(format!("{input}{i}")).0, &mut result).unwrap();
