@@ -14,8 +14,9 @@ fn parse_color(ch: u8) -> i32 {
     }
 }
 
-fn total_distance(colors: impl IntoIterator<Item = i32>) -> i32 {
-    colors.into_iter()
+#[extend_type(<T: Iterator<Item = i32>> for T)]
+fn total_distance(self) -> i32 {
+    self
         .fold((0, 0), |(steps, pos), target| {
             let distance = if pos == target {
                 6
@@ -29,20 +30,20 @@ fn total_distance(colors: impl IntoIterator<Item = i32>) -> i32 {
 }
 
 pub fn part1(input: Input) -> impl Display {
-    total_distance(
-        input
-            .bytes()
-            .map(parse_color))
+    input
+        .bytes()
+        .map(parse_color)
+        .total_distance()
 }
 
 pub fn part2(input: Input) -> impl Display {
-    total_distance(
-        input.
-            bytes()
-            .map(parse_color)
-            .sorted_unstable_by_key(|&c| if c == 0 {
-                0
-            } else {
-                6 - c
-            }))
+    input.
+        bytes()
+        .map(parse_color)
+        .sorted_unstable_by_key(|&c| if c == 0 {
+            0
+        } else {
+            6 - c
+        })
+        .total_distance()
 }
